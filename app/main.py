@@ -14,9 +14,7 @@ app = FastAPI(
 app.add_middleware(LoggingMiddleware)
 register_exception_handlers(app)
 
-app.include_router(
-    todo_router, prefix="/api/v1", dependencies=[Depends(authenticate_user)]
-)
+app.include_router(todo_router, prefix="/api/v1")
 
 
 @app.get("/")

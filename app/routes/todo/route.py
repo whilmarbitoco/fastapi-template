@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends
 from app.modules.todo.controller import TodoController
+from app.modules.todo.schema import TodoCreate
 
 router = APIRouter(prefix="/todos", tags=["todos"])
 
@@ -29,5 +30,5 @@ def show(todo_id: int, controller: TodoController = Depends(get_controller)):
 
 
 @router.post("/")
-def create(todo: dict, controller: TodoController = Depends(get_controller)):
+def create(todo: TodoCreate, controller: TodoController = Depends(get_controller)):
     return controller.create_todo(todo)
