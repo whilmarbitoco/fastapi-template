@@ -7,3 +7,4 @@ class AppConfig:
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./app.db")
     SECRET_KEY: str = os.getenv("SECRET_KEY")
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
+    ALGORITHM: str = "HS256"
