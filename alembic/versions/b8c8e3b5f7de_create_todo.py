@@ -1,8 +1,8 @@
-"""init
+"""create todo
 
-Revision ID: ec539e818e18
+Revision ID: b8c8e3b5f7de
 Revises: 
-Create Date: 2026-02-26 22:55:47.417757
+Create Date: 2026-02-26 23:08:56.861472
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = 'ec539e818e18'
+revision: str = 'b8c8e3b5f7de'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None

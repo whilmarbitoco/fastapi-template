@@ -1,6 +1,9 @@
-from sqlalchemy import String, Integer, desc
-from sqlalchemy.orm import Mapped, mapped_column
-from app.core.database.model import Base
+from sqlalchemy import Integer, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
 
 
 class Todo(Base):

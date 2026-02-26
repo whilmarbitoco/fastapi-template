@@ -1,52 +1,31 @@
-import os
 from logging.config import fileConfig
-
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import create_engine, pool
 from alembic import context
+from app.core.database.models import Base
+from app.core.config import AppConfig as config
+import importlib
 
-from app.modules.todo.model import Todo
-from app.core.database.model import Base
-from app.core.config import AppConfig
+# logging
+if context.config.config_file_name:
+    fileConfig(context.config.config_file_name)
 
-# Alembic Config object
-config = context.config
-
-# Logging config
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
-
-# Metadata for autogenerate
 target_metadata = Base.metadata
 
-# Use AppConfig DATABASE_URL
-DATABASE_URL = AppConfig.DATABASE_URL
+DATABASE_URL = config.DATABASE_URL
 
 
-def run_migrations_offline() -> None:
-    url = DATABASE_URL
+def run_migrations_offline():
     context.configure(
-        url=url,
-        target_metadata=target_metadata,
-        literal_binds=True,
-        dialect_opts={"paramstyle": "named"},
+        url=DATABASE_URL, target_metadata=target_metadata, literal_binds=True
     )
-
     with context.begin_transaction():
         context.run_migrations()
 
 
-def run_migrations_online() -> None:
-    from sqlalchemy import create_engine
-
-    # create engine directly using AppConfig URL
-    connectable = create_engine(
-        DATABASE_URL,
-        poolclass=pool.NullPool,
-    )
-
+def run_migrations_online():
+    connectable = create_engine(DATABASE_URL, poolclass=pool.NullPool)
     with connectable.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata)
-
         with context.begin_transaction():
             context.run_migrations()
 
