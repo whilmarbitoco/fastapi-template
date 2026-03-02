@@ -1,10 +1,10 @@
-from app.core.database.engine import SessionLocal
+from app.core.database import get_db
 from app.core.database.models import Todo
 
 
 class TodoRepository:
     def __init__(self):
-        self.db = SessionLocal()
+        self.db = get_db()
 
     def get_all(self):
         return self.db.query(Todo).all()

@@ -1,10 +1,10 @@
-from app.core.database.engine import SessionLocal
+from app.core.database import get_db
 from app.core.database.models import User
 
 
 class UserRepository:
     def __init__(self):
-        self.db = SessionLocal()
+        self.db = get_db()
 
     def get_by_email(self, email: str) -> User:
         return self.db.query(User).filter(User.email == email).first()
