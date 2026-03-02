@@ -28,31 +28,41 @@ class AuthService:
             return False
 
     def login(self, data: LoginRequest):
-        user = self.user_service.get_by_email(data.email)
+        user = self.user_service.get_user_by_email(data.email)
 
         if not user:
             raise NotFound(message="Email not found")
 
-        if not self.verify_password(data.password, user.password):
-            return Unauthorized(message="Invalid username or password")
+        if not self.verify_password(data.password, user.hashed_password):
+            raise Unauthorized(message="Invalid username or password")
 
-        return user
+        access_token = generate_access_token(user.email, user.role)
+        refresh_token = generate_refresh_token(user.email, user.role)
+        read_user = UserRead.model_validate(user)
+
+        return access_token, refresh_token, read_user
 
     def register(self, data: RegisterRequest):
         hashed_password = self.encrypt_password(data.password)
 
         user_create = UserCreate(
-            **data.model_dump(exclude={"hashed_password"}),
+            **data.model_dump(exclude={"password"}),
             hashed_password=hashed_password,
         )
 
         new_user = self.user_service.create_user(user_create)
-        access_token = generate_access_token(new_user.id, new_user.role)
-        refresh_token = generate_refresh_token(new_user.id, new_user.role)
+        access_token = generate_access_token(new_user.email, new_user.role)
+        refresh_token = generate_refresh_token(new_user.email, new_user.role)
         read_user = UserRead.model_validate(new_user)
 
         return access_token, refresh_token, read_user
 
     def refresh_token(self, refresh_token: str):
-        # TODO: Implement JWT refresh validation and re-issue logic
-        pass
+        from app.core.auth import verify_refresh_token
+
+        email, role = verify_refresh_token(refresh_token)
+
+        new_access_token = generate_access_token(email, role)
+        new_refresh_token = generate_refresh_token(email, role)
+
+        return new_access_token, new_refresh_token
