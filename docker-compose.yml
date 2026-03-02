@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./test.db
+      - SECRET_KEY=${SECRET_KEY}
+      - ENVIRONMENT=production
+      - ALGORITHM=HS256
+    volumes:
+      - ./test.db:/app/test.db
+    restart: unless-stopped

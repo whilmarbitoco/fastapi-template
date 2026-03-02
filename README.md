@@ -21,7 +21,7 @@ A production-ready FastAPI template with clean architecture, designed for scalab
 - **Pydantic** - Data validation
 - **JWT** - Token-based authentication
 - **Argon2** - Password hashing
-- **PostgreSQL/SQLite** - Database support
+- **Neon/PostgreSQL** - Serverless database
 
 ## Project Structure
 
@@ -83,7 +83,12 @@ cp .env.sample .env
 Required environment variables:
 
 ```env
+# For local development with SQLite
 DATABASE_URL=sqlite:///./test.db
+
+# For production with Neon PostgreSQL
+DATABASE_URL=postgresql://user:password@ep-xxx.neon.tech/dbname?sslmode=require
+
 SECRET_KEY=your-secret-key-here
 ENVIRONMENT=development
 ALGORITHM=HS256
@@ -311,6 +316,66 @@ if not user:
 if not valid:
     raise Unauthorized("Invalid credentials")
 ```
+
+## Deployment
+
+### Docker Deployment (Recommended)
+
+1. Build the image
+
+```bash
+docker build -t fastapi-template .
+```
+
+2. Run with docker-compose
+
+```bash
+docker-compose up -d
+```
+
+3. View logs
+
+```bash
+docker-compose logs -f
+```
+
+4. Stop the service
+
+```bash
+docker-compose down
+```
+
+### AWS EC2 Deployment
+
+1. Install Docker on EC2
+
+```bash
+sudo yum update -y
+sudo yum install docker -y
+sudo service docker start
+sudo usermod -a -G docker ec2-user
+```
+
+2. Install Docker Compose
+
+```bash
+sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+```
+
+3. Clone and deploy
+
+```bash
+git clone https://github.com/whilmarbitoco.git
+cd fastapi-template-api
+cp .env.sample .env
+# Edit .env with production values
+docker-compose up -d
+```
+
+4. Configure security group
+
+- Allow inbound traffic on port 8000 (or 80 with nginx)
 
 ## Development
 

@@ -13,9 +13,9 @@ class AuthService:
         self.user_service = user_service
 
         self.pwd_hasher = PasswordHasher(
-            time_cost=3,
-            memory_cost=65536,
-            parallelism=4,
+            time_cost=2,
+            memory_cost=8192,
+            parallelism=1,
         )
 
     def encrypt_password(self, password: str) -> str:
