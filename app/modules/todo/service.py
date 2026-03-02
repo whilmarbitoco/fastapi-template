@@ -4,8 +4,8 @@ from app.modules.todo.schema import TodoCreate
 
 
 class TodoService:
-    def __init__(self):
-        self.todo_repository = TodoRepository()
+    def __init__(self, todo_repository: TodoRepository):
+        self.todo_repository = todo_repository
 
     def get_todos(self):
         return self.todo_repository.get_all()

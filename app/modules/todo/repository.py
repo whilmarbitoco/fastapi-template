@@ -1,10 +1,10 @@
-from app.core.database import get_db
+from sqlalchemy.orm import Session
 from app.core.database.models import Todo
 
 
 class TodoRepository:
-    def __init__(self):
-        self.db = get_db()
+    def __init__(self, db: Session):
+        self.db = db
 
     def get_all(self):
         return self.db.query(Todo).all()

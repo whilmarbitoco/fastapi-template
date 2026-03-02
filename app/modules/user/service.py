@@ -1,5 +1,3 @@
-from hmac import new
-
 from app.core.database.models import User
 from app.core.exceptions import Conflict
 from app.modules.user.repository import UserRepository
@@ -7,8 +5,8 @@ from app.modules.user.schema import UserCreate
 
 
 class UserService:
-    def __init__(self):
-        self.user_repository = UserRepository()
+    def __init__(self, user_repository: UserRepository):
+        self.user_repository = user_repository
 
     def get_user_by_email(self, email: str):
         return self.user_repository.get_by_email(email)

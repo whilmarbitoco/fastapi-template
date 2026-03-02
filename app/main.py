@@ -1,12 +1,9 @@
-from dotenv import load_dotenv
 from fastapi import FastAPI
 from app.core.exceptions.handler import register_exception_handlers
 from app.middlewares.logging import LoggingMiddleware
-from app.routes.todo_route import router as todo_router
-from app.routes.auth_route import router as auth_router
+from app.routes.todo.route import router as todo_router
+from app.routes.auth.route import router as auth_router
 
-
-load_dotenv()
 
 app = FastAPI(
     title="Python API Template",

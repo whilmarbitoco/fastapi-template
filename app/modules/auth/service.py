@@ -9,8 +9,9 @@ from app.modules.user.service import UserService
 
 
 class AuthService:
-    def __init__(self):
-        self.user_service = UserService()
+    def __init__(self, user_service: UserService):
+        self.user_service = user_service
+
         self.pwd_hasher = PasswordHasher(
             time_cost=3,
             memory_cost=65536,
