@@ -1,13 +1,15 @@
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class AppConfig:
-    """Application configuration class."""
+class AppConfig(BaseSettings):
+    """Application configuration."""
 
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./app.db")
-    SECRET_KEY: str = os.getenv("SECRET_KEY")
-    ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
+    DATABASE_URL: str = "sqlite:///./app.db"
+    SECRET_KEY: str
+    ENVIRONMENT: str = "development"
     ALGORITHM: str = "HS256"
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+
+
+config = AppConfig()

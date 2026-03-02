@@ -2,7 +2,7 @@ from logging.config import fileConfig
 from sqlalchemy import create_engine, pool
 from alembic import context
 from app.core.database.models import Base
-from app.core.config import AppConfig as config
+from app.core.config import config
 import importlib
 
 # logging

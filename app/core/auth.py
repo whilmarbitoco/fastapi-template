@@ -1,7 +1,7 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from datetime import datetime, timedelta
-from app.core.config import AppConfig
+from app.core.config import config as AppConfig
 import jwt
 
 from app.core.exceptions import Unauthorized
