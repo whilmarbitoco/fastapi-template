@@ -319,7 +319,36 @@ if not valid:
 
 ## Deployment
 
-### Docker Deployment (Recommended)
+### Cloudflare DNS + Proxy (Simplest)
+
+1. **Deploy to EC2:**
+
+```bash
+git clone https://github.com/whilmarbitoco/fastapi-template.git
+cd fastapi-template-api
+cp .env.sample .env
+# Edit .env with production values
+docker-compose up -d
+```
+
+2. **EC2 Security Group:**
+   - Allow inbound: Port 80 from 0.0.0.0/0
+
+3. **Cloudflare DNS:**
+   - Add A record: `api.yourdomain.com` → `YOUR_EC2_PUBLIC_IP`
+   - Enable **Proxy** (orange cloud icon)
+   - SSL/TLS mode: **Full**
+
+4. **Done!** Access at `https://api.yourdomain.com`
+
+**Benefits:**
+
+- ✅ Free SSL certificate
+- ✅ DDoS protection
+- ✅ CDN caching (if needed)
+- ✅ Simple setup
+
+### Docker Deployment
 
 1. Build the image
 
@@ -375,7 +404,7 @@ docker-compose up -d
 
 4. Configure security group
 
-- Allow inbound traffic on port 8000 (or 80 with nginx)
+- Allow inbound traffic on port 80
 
 ## Development
 
